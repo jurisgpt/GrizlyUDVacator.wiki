@@ -55,17 +55,17 @@ If **Day 10** lands on a weekend or holiday, the deadline automatically **exte
 
 ## 4. Example Timeline
 
-| Step                          | Date                      | Notes                                   |
-|-------------------------------|---------------------------|-----------------------------------------|
-| **Service Date (Day 0)**      | Wednesday, June 3, 2025   | Counts as Day 0                         |
-| **Day 1**                     | Thursday, June 4, 2025    |                                         |
-| **Day 2**                     | Friday, June 5, 2025      |                                         |
-| **Weekend**                   | June 6–7, 2025            | Skip                                    |
-| **Day 3**                     | Monday, June 8, 2025      |                                         |
-| …                             | …                         | …                                       |
-| **Day 10 (Tentative)**        | Wednesday, June 17, 2025  | June 19 is Juneteenth (holiday)         |
-| **Adjusted Deadline**         | None needed               | Next court‑business day                 |
-|-----------------------------------------------------------------------------------------------------|
+| Step                       | Date                      | Notes                                   |
+|----------------------------|---------------------------|-----------------------------------------|
+| **Service Date (Day 0)**   | Wednesday, June 3, 2025   | Counts as Day 0                         |
+| **Day 1**                  | Thursday, June 4, 2025    |                                         |
+| **Day 2**                  | Friday, June 5, 2025      |                                         |
+| **Weekend**                | June 6–7, 2025            | Skip                                    |
+| **Day 3**                  | Monday, June 8, 2025      |                                         |
+| …                          | …                         | …                                       |
+| **Day 10 (Tentative)**     | Wednesday, June 17, 2025  | June 19 is Juneteenth (holiday)         |
+| **Adjusted Deadline**      | None needed               | Next court‑business day                 |
+|--------------------------------------------------------------------------------------------------|
 ---
 
 ## 5. Filing Your Answer
