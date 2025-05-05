@@ -63,9 +63,9 @@ If **Day 10** lands on a weekend or holiday, the deadline automatically **exte
 | **Weekend**                   | June 6–7, 2025            | Skip                                    |
 | **Day 3**                     | Monday, June 8, 2025      |                                         |
 | …                             | …                         | …                                       |
-| **Day 10 (Tentative)**        | Friday, June 19, 2025     | But June 19 is Juneteenth (holiday)     |
-| **Adjusted Deadline**         | Monday, June 22, 2025     | Next court‑business day                 |
-
+| **Day 10 (Tentative)**        | Wednesday, June 17, 2025  | June 19 is Juneteenth (holiday)         |
+| **Adjusted Deadline**         | None needed               | Next court‑business day                 |
+|-----------------------------------------------------------------------------------------------------|
 ---
 
 ## 5. Filing Your Answer
