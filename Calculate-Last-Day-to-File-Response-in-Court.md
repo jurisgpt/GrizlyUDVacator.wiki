@@ -90,6 +90,6 @@ Eviction case moves rapidly. If you have questions about drafting your Answer, c
 
 - **Legal Aid Organizations** (e.g., Bay Area Legal Aid, Legal Aid Society)  
 - **Pro Bono Clinics** 
-- **Private Attorneys** specializing in landlord–tenant law
+- **Private Attorneys** specializing in tenant eviction defense.
 
 Timely calculation and filing of your Answer preserves your right to be heard—and to defend your tenancy.  
