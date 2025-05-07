@@ -167,15 +167,26 @@ This DSL can be transpiled into ASP, Z3, or Python logic.
 
 ## 🧠 Use Case: California Unlawful Detainer Answer
 
-### Example:
-- **Service Date**: May 1, 2025 (personal)
-- **Deadline**: 5 court days to respond
-- **Rule**: CCP § 1167
+### Scenario:
+- **Event: Tenant is **personally served** with eviction (Unlawful Detainer) papers.
+- **Service Date**: Thursday May 1, 2025 (personal)
+- **Deadline for tenant to file response to the lawsuit**: 10 **court days** from the date he received in hand
+- **Rule/Law**: CCP § 1167 as amended by Assembly Bill 2347 (AB 2347), effective 01 January 2025.
+- **Requirement**:Tenant must file response within 10 days from date of service.
 
-Computation:
+🧮 Computation
 - Exclude May 1
 - Count 5 court days (skip weekends & holidays)
 - Roll forward if final day is on weekend/holiday
+- Definition of Court Days: Exclude Saturdays, Sundays, and judicial holidays.
+
+Day 0 : Exclude the day of service.Thursday May 1 is considered Day 0.
+Day 1:  Begin counting from: Friday, May 2 as Day 1.
+Saturday May 03-Skip holiday, Sunday May 04-Skip
+Day 2: Monday, May 5, Day 3: Tuesday, May 6, Day 4: Wednesday, May 7, Day 5: Thursday, May 8, Day 6: Friday, May 9, Day 7: Monday, May 12
+Day 8: Tuesday, May 13, Day 9: Wednesday, May 14
+Day 10: Thursday, May 15 = 📌 **Deadline**- File ON or BEFORE May 15.
+
 
 ---
 
