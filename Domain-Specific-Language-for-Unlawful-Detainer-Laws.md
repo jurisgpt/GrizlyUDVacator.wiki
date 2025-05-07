@@ -1,4 +1,4 @@
-# California Unlawful Detainer (UD) Laws: Key Rules & Automation Guide
+# California Unlawful Detainer Laws - Domain Specific Language : Key Rules & Automation Guide
 
 This document summarizes California eviction laws, focusing on statutory deadlines, court procedures, and Domain-Specific Language (DSL) rules for modeling timelines in code.
 
