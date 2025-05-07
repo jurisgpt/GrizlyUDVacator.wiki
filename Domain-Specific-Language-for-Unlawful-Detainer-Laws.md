@@ -63,7 +63,7 @@ def three_day_notice_deadline(served_date: datetime) -> datetime:
         deadline += timedelta(days=1)
     return deadline
 
-# **Quick Reference Table**
+## **Quick Reference Table**
 
 | **Action**               | **Code Section**         | **Days**    | **Type**        |
 |--------------------------|--------------------------|-------------|-----------------|
