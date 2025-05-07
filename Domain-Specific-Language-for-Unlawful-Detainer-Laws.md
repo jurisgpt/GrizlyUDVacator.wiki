@@ -122,6 +122,44 @@ rule("CivilCode_1946_Termination") {
 
 ---
 
+## **Implementation Recommendation-How to put UD-DSL to work**
+A. Python
+
+Use datetime and holidays libraries to model court days.
+Create classes for Notice, Response, and Motion with methods to compute deadlines:
+```
+python
+class UnlawfulDetainer:
+    def __init__(self, start_date):
+        self.start_date = start_date
+        self.holidays = load_california_holidays()
+
+    def add_court_days(self, days):
+        # Logic to skip weekends/holidays
+        return computed_date
+```
+B. Answer Set Programming (ASP)
+
+Model deadlines as predicates for logical reasoning:
+```
+asp
+% Define court days
+court_day(D) :- not weekend(D), not holiday(D).
+
+% Tenant response deadline
+response_deadline(D) :- ud_filed(F), D = F + 10 { court_day(D) }.
+```
+Use ASP solvers like clingo to validate timelines.
+C. Z3 (Formal Verification)
+
+Encode deadlines as constraints for SMT solvers:
+```
+python
+from z3 import *
+def add_court_days(solver, start, days):
+    # Z3 constraints to skip weekends/holidays
+    pass
+```
 ## **Implementation Notes**
 
 ### 1. **Holiday Handling**
