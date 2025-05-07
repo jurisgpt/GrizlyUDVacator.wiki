@@ -175,8 +175,8 @@ This DSL can be transpiled into ASP, Z3, or Python logic.
 - **Requirement**:Tenant must file response within 10 days from date of service.
 
 🧮 Computation
-- Exclude May 1
-- Count 5 court days (skip weekends & holidays)
+- Exclude May 1 - the day papers received in hand is Day 0
+- Count 10 **court days** (skip weekends & holidays)
 - Roll forward if final day is on weekend/holiday
 - Definition of Court Days: Exclude Saturdays, Sundays, and judicial holidays.
 
