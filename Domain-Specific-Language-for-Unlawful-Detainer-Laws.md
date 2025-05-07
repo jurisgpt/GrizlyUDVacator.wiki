@@ -62,28 +62,31 @@ def three_day_notice_deadline(served_date: datetime) -> datetime:
     while deadline.weekday() >= 5 or deadline in CaliforniaHolidays():
         deadline += timedelta(days=1)
     return deadline
+
+# **Quick Reference Table**
+
+| **Action**               | **Code Section**         | **Days**    | **Type**        |
+|--------------------------|--------------------------|-------------|-----------------|
+| Tenant Response          | CCP § 1167               | 10          | Court Days      |
+| 3-Day Pay-or-Quit        | CCP § 1161(2)            | 3           | Calendar Days   |
+| Cure Covenant Notice     | CCP § 1161(3)            | 3           | Calendar Days   |
+| Termination (Month-to-Month) | Civ. Code § 1946      | 30/60       | Calendar Days   |
+| Discovery Cutoff         | CCP § 2024.040(b)(1)     | 5           | Court Days      |
+| Motion Hearings          | AB 2347                  | 7           | Court Days      |
+
 ---
-## **Quick Reference Table**  
-| **Action**               | **Code Section**      | **Days** | **Type**          |  
-|--------------------------|-----------------------|----------|-------------------|  
-| Tenant Response          | CCP § 1167            | 10       | Court Days        |  
-| 3-Day Pay-or-Quit        | CCP § 1161(2)         | 3        | Calendar Days     |  
-| Cure Covenant Notice     | CCP § 1161(3)         | 3        | Calendar Days     |  
-| Termination (Month-to-Month) | Civ. Code § 1946  | 30/60    | Calendar Days     |  
-| Discovery Cutoff         | CCP § 2024.040(b)(1) | 5        | Court Days        |  
-| Motion Hearings          | AB 2347               | 7        | Court Days        |  
 
 ## **Implementation Notes**
 
-### 1. **Holiday Handling**  
-- Use the [`holidays`](https://pypi.org/project/holidays/) Python library with California-specific judicial holidays.  
-- Example holidays to exclude:  
-  - New Year’s Day (January 1)  
-  - Thanksgiving (4th Thursday in November)  
-  - Christmas Day (December 25)  
+### 1. **Holiday Handling**
+- Use the [`holidays`](https://pypi.org/project/holidays/) Python library with California-specific judicial holidays
+- Example holidays to exclude:
+  - New Year's Day (January 1)
+  - Thanksgiving (4th Thursday in November)
+  - Christmas Day (December 25)
 
-### 2. **Edge Cases**  
-- **Calendar Day Extensions**: If a deadline falls on a weekend/holiday, extend it to the next court day.  
+### 2. **Edge Cases**
+- **Calendar Day Extensions**: If a deadline falls on a weekend/holiday, extend it to the next court day.
   ```python
   def extend_calendar_deadline(date: datetime) -> datetime:
       while date.weekday() >= 5 or date in CA_HOLIDAYS:
