@@ -215,7 +215,7 @@ The proposed filing date (2023-10-01) exceeds the controlling
 
 The theoretical model can be implemented as an intuitive web interface for practitioners:
 
-![CCP § 473.5 Relief Calculator UI](https://ud-vacate-motion-assessor-demo.lovable.app)
+[Try the CCP § 473.5 Relief Calculator Demo](https://ud-vacate-motion-assessor-demo.lovable.app)
 
 *Figure 1: Interactive deadline calculator showing input fields, calendar integration, and risk assessment.*
 
