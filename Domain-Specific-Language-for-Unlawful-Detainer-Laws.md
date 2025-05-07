@@ -82,6 +82,33 @@ rule("AB2347_Response") {
 }
 
 ```
+### **5. Motions and Hearings**  
+```
+# Demurrer/motion hearings (court days).
+rule("AB2347_Hearing") {
+    trigger: "Demurrer_Filed",
+    deadline: deadline(start_date=Date.filed, duration=7, unit=TimeUnit.COURT_DAYS),
+    requirement: "Hearing must occur within 7 court days unless extended for good cause."
+}
+
+# Discovery cutoff (court days).
+rule("Discovery_Cutoff") {
+    trigger: "Trial_Date_Set",
+    deadline: deadline(start_date=Date.trial, duration=-5, unit=TimeUnit.COURT_DAYS),
+    action: "Discovery ends 5 court days before trial."
+}
+```
+### **6. Termination Notices (Calendar Days)**  
+
+```
+python
+rule("CivilCode_1946_Termination") {
+    notice_type: ["MonthToMonth"],
+    duration: lambda tenancy_years: 60 if tenancy_years >= 1 else 30,
+    unit: TimeUnit.CALENDAR_DAYS,
+    action: "Serve 30/60-day notice to terminate tenancy."
+}
+```
 ## **Quick Reference Table**
 
 | **Action**               | **Code Section**         | **Days**    | **Type**        |
