@@ -92,3 +92,10 @@ def three_day_notice_deadline(served_date: datetime) -> datetime:
       while date.weekday() >= 5 or date in CA_HOLIDAYS:
           date += timedelta(days=1)
       return date
+
+## **Testing**
+
+
+Validate against real-world scenarios:
+A 3-day notice served on 2025-01-01 (New Year’s Day) should return 2025-01-06.
+Tenant responses spanning Thanksgiving should skip the holiday.
