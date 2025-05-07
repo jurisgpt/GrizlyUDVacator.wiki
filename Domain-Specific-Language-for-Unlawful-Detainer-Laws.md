@@ -65,17 +65,18 @@ def three_day_notice_deadline(served_date: datetime) -> datetime:
         deadline += timedelta(days=1)
     return deadline
 ```
-
-### Three-day notices (calendar days).
+### **4. Notices and Responses**  
+```
+#hree-day notices (calendar days).
 ```
 rule("CCP_1161_Notice") {
     notice_type: ["PayRent", "CureCovenant", "QuitWithoutCure"],
     deadline: deadline(start_date=Date.served, duration=3, unit=TimeUnit.CALENDAR_DAYS),
     action: "Landlord must wait 3 calendar days before filing UD."
 }
-```
-#### Tenant response to UD complaint (court days).
-```
+
+#Tenant response to UD complaint (court days).
+
 rule("AB2347_Response") {
     trigger: "UD_Complaint_Filed",
     deadline: deadline(start_date=Date.served, duration=10, unit=TimeUnit.COURT_DAYS),
