@@ -125,8 +125,8 @@ rule("CivilCode_1946_Termination") {
 ## **Implementation Recommendation-How to put UD-DSL to work**
 A. Python
 
-- Use 'datetime' and 'holidays' libraries to model court days.
-- Create classes for 'Notice', 'Response', and 'Motion' with methods to compute deadlines:
+- Use 'datetime' and `holidays` libraries to model court days.
+- Create classes for `Notice`, `Response`, and `Motion` with methods to compute deadlines:
 ```
 python
 class UnlawfulDetainer:
@@ -149,11 +149,11 @@ court_day(D) :- not weekend(D), not holiday(D).
 % Tenant response deadline
 response_deadline(D) :- ud_filed(F), D = F + 10 { court_day(D) }.
 ```
-- Use ASP solvers like 'clingo' to validate timelines.
+- Use ASP solvers like `clingo` to validate timelines.
 
 C. Z3 (Formal Verification)
 
-Encode deadlines as constraints for SMT solvers:
+- Encode deadlines as constraints for SMT solvers:
 ```
 python
 from z3 import *
@@ -180,7 +180,5 @@ def add_court_days(solver, start, days):
 
 ## **Testing**
 
-
-Validate against real-world scenarios:
-A 3-day notice served on 2025-01-01 (New Year’s Day) should return 2025-01-06.
+Validate against real-world scenarios: A 3-day notice served on 2025-01-01 (New Year’s Day) should return 2025-01-06.
 Tenant responses spanning Thanksgiving should skip the holiday.
