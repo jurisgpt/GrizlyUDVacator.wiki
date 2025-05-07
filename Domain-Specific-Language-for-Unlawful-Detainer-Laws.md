@@ -50,7 +50,7 @@ def add_court_days(start_date: datetime, days: int) -> datetime:
         if current.weekday() < 5 and current not in CaliforniaHolidays():
             added_days += 1
     return current
-
+```
 ### **2. Tenant Response Deadline (AB 2347)**  
 def tenant_response_deadline(served_date: datetime) -> datetime:
     return add_court_days(served_date, 10)
