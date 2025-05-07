@@ -149,7 +149,8 @@ court_day(D) :- not weekend(D), not holiday(D).
 % Tenant response deadline
 response_deadline(D) :- ud_filed(F), D = F + 10 { court_day(D) }.
 ```
-Use ASP solvers like clingo to validate timelines.
+-Use ASP solvers like 'clingo' to validate timelines.
+
 C. Z3 (Formal Verification)
 
 Encode deadlines as constraints for SMT solvers:
