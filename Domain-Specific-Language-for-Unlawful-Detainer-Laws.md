@@ -54,6 +54,7 @@ def add_court_days(start_date: datetime, days: int) -> datetime:
 ### **2. Tenant Response Deadline (AB 2347)**  
 def tenant_response_deadline(served_date: datetime) -> datetime:
     return add_court_days(served_date, 10)
+
 ### **3. Landlord Notices (Calendar Days)**  
 def three_day_notice_deadline(served_date: datetime) -> datetime:
     # Extends deadline if it falls on a non-court day
@@ -61,7 +62,7 @@ def three_day_notice_deadline(served_date: datetime) -> datetime:
     while deadline.weekday() >= 5 or deadline in CaliforniaHolidays():
         deadline += timedelta(days=1)
     return deadline
-
+---
 ## **Quick Reference Table**  
 | **Action**               | **Code Section**      | **Days** | **Type**          |  
 |--------------------------|-----------------------|----------|-------------------|  
