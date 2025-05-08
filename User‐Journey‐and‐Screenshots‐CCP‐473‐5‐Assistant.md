@@ -29,7 +29,7 @@ Our wizard collapses that cognitive burden into **four lightweight questions** a
 
 ```mermaid
 flowchart LR
-    A["Landing<br/>Find Your Last Day"] --> B["Step 1:<br/>Doc Type"]
+    A["Landing<br/>Find Your Last Day"] --> B["Step 1:<br/>Doc Type-what did Tenant receive?"]
     B --> C["Step 2:<br/>Notice?"]
     C --> D["Step 3:<br/>Dates"]
     D --> E["Step 4:<br/>Result"]
