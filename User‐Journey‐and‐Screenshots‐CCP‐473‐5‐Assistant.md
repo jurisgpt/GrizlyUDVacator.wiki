@@ -29,7 +29,7 @@ Our wizard collapses that cognitive burden into **four lightweight questions** a
 
 ```mermaid
 flowchart TD
-    A["Landing<br/>Find Your Last Day"] --> B["Step 1:<br/>Identify court document"]
-    B --> C["Step 2:<br/>Written Notice of Entry?"]
-    C --> D["Step 3:<br/>Enter relevant date(s)"]
-    D --> E["Step 4:<br/>Results screen:<br/>deadline + citation + next steps"]
+    A["Landing"] --> B["Step 1: Doc type"]
+    B --> C["Step 2: Notice?"]
+    C --> D["Step 3: Dates"]
+    D --> E["Step 4: Deadline & Next Steps"]
