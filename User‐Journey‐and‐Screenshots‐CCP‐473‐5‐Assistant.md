@@ -28,8 +28,8 @@ Our wizard collapses that cognitive burden into **four lightweight questions** a
 ## User Journey at a Glance
 
 ```mermaid
-graph TD
-    A[Landing<br/>“Find Your Last Day”] --> B[Step 1:<br/>Identify court document]
-    B --> C[Step 2:<br/>Did you get a written Notice of Entry?]
-    C --> D[Step 3:<br/>Enter relevant date(s)]
-    D --> E[Step 4:<br/>Results screen with deadline,<br/>statutory citation, next steps,<br/>copy‑to‑clipboard summary]
+flowchart TD
+    A["Landing<br/>Find Your Last Day"] --> B["Step 1:<br/>Identify court document"]
+    B --> C["Step 2:<br/>Written Notice of Entry?"]
+    C --> D["Step 3:<br/>Enter relevant date(s)"]
+    D --> E["Step 4:<br/>Results screen:<br/>deadline + citation + next steps"]
