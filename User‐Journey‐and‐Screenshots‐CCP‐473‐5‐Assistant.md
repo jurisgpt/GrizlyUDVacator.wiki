@@ -28,8 +28,8 @@ Our wizard collapses that cognitive burden into **four lightweight questions** a
 ## User Journey at a Glance
 
 ```mermaid
-flowchart TD
-    A["Landing"] --> B["Step 1: Doc type"]
-    B --> C["Step 2: Notice?"]
-    C --> D["Step 3: Dates"]
-    D --> E["Step 4: Deadline & Next Steps"]
+flowchart LR
+    A["Landing<br/>Find Your Last Day"] --> B["Step 1:<br/>Doc Type"]
+    B --> C["Step 2:<br/>Notice?"]
+    C --> D["Step 3:<br/>Dates"]
+    D --> E["Step 4:<br/>Result"]
