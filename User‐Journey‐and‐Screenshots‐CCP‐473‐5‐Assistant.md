@@ -1,35 +1,34 @@
-# CCP § 473.5 Deadline Assistant
+# CCP § 473.5 Deadline Assistant
 
-> **Mission:** Give tenants facing eviction a *clear, authoritative* last‑day‑to‑file date for a motion to set aside a default/default‑judgment—​in under two minutes and with zero legal jargon.
-
----
-
-## Why This Matters 💡
-| Current reality | Impact |
-|-----------------|--------|
-| Tenants often learn about a default judgment **weeks late** and cannot tell which of two statutory deadlines applies. | Missed filings → loss of housing, wage garnishment, and negative credit hits. |
-| Legal‑aid staff spend **20‑30 min** per intake just calculating dates. | Reduced capacity ✕ fewer clients served. |
-| Online “deadline calculators” rarely handle the **dual‑clock rule** (2 years *vs.* 180 days after written notice). | Wrong advice → malpractice risk. |
-
-Our wizard collapses that cognitive burden into **four lightweight questions** and outputs a single, statute‑backed deadline plus plain‑English next steps.
+> **Mission:** Give California tenants a *clear, authoritative* last day to file for relief from a default or default judgment—​in under two minutes and without legal jargon.
 
 ---
 
-## Primary Personas
+## Why It Matters 💡
+| Reality | Impact |
+|---------|--------|
+| Tenants often discover a default judgment **weeks late** and don’t know which clock (2 years vs. 180 days) controls. | Missed filings → loss of housing, wage garnishment, negative credit. |
+| Legal‑aid staff spend **20‑30 min** per intake just doing date math. | Fewer clients served; staff burnout. |
+| Most online tools ignore the **dual‑clock rule** in § 473.5(b). | Bad advice → malpractice risk. |
 
-| Persona | Pain Point | Desired Outcome |
-|---------|------------|-----------------|
-| **Tenant (self‑help)** | Confused by court paperwork; fears missing the last day to act. | A clear filing deadline & instructions in ≤ 2 minutes. |
-| **Legal‑Aid Intake Worker** | Manual date math slows triage; heavy caseload. | Quick, trustworthy deadline to decide if the case is still viable. |
-| **Pro Bono Attorney** | Needs defensible dates for a motion packet. | Statute‑cited calculation they can drop into a declaration. |
+*Our wizard reduces that cognitive burden to four quick questions and outputs one statute‑cited deadline plus plain‑English next steps.*
 
 ---
 
-## User Journey at a Glance
+## Primary Personas
+| Persona | Pain Point | Goal |
+|---------|------------|------|
+| **Tenant (self‑help)** | Confusing paperwork; fears missing the window. | Clear deadline & steps in ≤ 2 min. |
+| **Legal‑Aid Intake** | Manual date math slows triage. | Instant viability check. |
+| **Pro Bono Attorney** | Needs defensible dates for declarations. | Statute‑cited calculation to paste. |
+
+---
+
+## Journey Map (30‑Second View)
 
 ```mermaid
 flowchart LR
-    A["Landing<br/>Find Your Last Day"] --> B["Step 1:<br/>Doc Type-what did Tenant receive?"]
+    A["Landing<br/>Find Your Last Day"] --> B["Step 1:<br/>Doc Type"]
     B --> C["Step 2:<br/>Notice?"]
     C --> D["Step 3:<br/>Dates"]
     D --> E["Step 4:<br/>Result"]
