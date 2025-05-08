@@ -33,36 +33,66 @@ invalid_service(S) ⟺ ¬notice_received(S).
 ## FO(·) Specification for IDP‑Z3
 
 ```
+//////////////////////////////////////////////////////////////////////////////
+// Timeliness of a motion under CCP § 473.5(b) – testing IDP‑Z3 example
+///////////////////////////////////////////////////////////////////////////////
+
 vocabulary V {
-  type Date
-  function initial_service_date(): Date          // date default/judgment entered
-  function written_notice_date(): Date           // date written notice served
-  function motion_for_relief_date(): Date        // filing date of motion
-  predicate written_notice_served()              // true if notice served
-  // derived deadlines
-  function deadline_180_days(): Date
-  function deadline_2_years(): Date
-  predicate relief_sought_in_time()              // true if motion timely
+  // Treat “dates” as ordinal day‑numbers so we can add / compare them
+//   type Day ⊆ Int ee
+//   type Day ⊆ date
+
+  // ── INPUT CONSTANTS ───────────────────────────────────────────────────────
+  initial_service_date   : ->  Int   // date default or judgment was entered
+  written_notice_date    : -> Int   // date written notice of entry was served
+  motion_for_relief_date : -> Int   // date the motion was filed
+  written_notice_served:  -> Bool        // predicate – true iff notice was served
+
+  // ── DERIVED CONSTANTS / FLAGS ────────────────────────────────────────────
+  deadline_180_days : -> Int
+  deadline_2_years  : -> Int
+  relief_sought_in_time :  -> Bool         // predicate – true iff motion is timely
 }
 
-theory T of V {
-  // calculate 180‑day deadline when notice served
-  !d : written_notice_served() & written_notice_date() = d ->
-        deadline_180_days() = d + 180.
-
-  // calculate unconditional 2‑year deadline
+theory T : V {
+  // Unconditional outer limit (2 years = 730 days)
   deadline_2_years() = initial_service_date() + 730.
 
-  // earlier‑date‑controls rule
-  relief_sought_in_time() <- 
-        ( ( written_notice_served()
-              -> motion_for_relief_date() <= deadline_180_days() )
-          & motion_for_relief_date() <= deadline_2_years() ).
+  // Shorter 180‑day limit only if a written notice was in fact served
+  written_notice_served()
+        => deadline_180_days() = written_notice_date() + 180.
+
+  // “Earlier‑date‑controls” rule from § 473.5(b)
+  {
+  relief_sought_in_time() <-
+        motion_for_relief_date() =< deadline_2_years()
+        & ( ~written_notice_served()           // no notice ⇒ only 2‑year test
+            | motion_for_relief_date() =< deadline_180_days() ).
+  }
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Example data – change these to test other scenarios
+///////////////////////////////////////////////////////////////////////////////
+structure S : V {
+  initial_service_date   := 20240101.   // 1 Jan 2024
+  written_notice_served  := true.
+  written_notice_date    := 20240601.   // 1 Jun 2024
+  motion_for_relief_date := 20241015.   // 15 Oct 2024
+}
+
+///////////////////////////////////////////////////////////////////////////////
+// Run: expand the model produced by S ⊨ T and print the results
+///////////////////////////////////////////////////////////////////////////////
+procedure main() {
+  pretty_print(model_expand(T,S))
 }
 ```
 
 ### Notes
 
+- DO NOT use ChatGPT to generate FO(.) code.
+- The IDP-Z3 is a fully functional and tested code. Thanks to  [Simon Vandevelde](https://www.linkedin.com/in/simon-vandevelde-49a07a182/overlay/about-this-profile/)
 - Dates are integers counted in days from a fixed epoch.
 - Addition uses standard arithmetic; "<=" is the total order on integers.
 - The rule enforces both limits; if the 180‑day deadline exists and is earlier, it necessarily governs.
